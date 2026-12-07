@@ -74,6 +74,9 @@
   .tree-node { display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:8px; cursor:pointer; transition:background .15s; user-select:none; font-size:14px; }
   .tree-node:hover { background:rgba(255,255,255,.04); }
   .tree li.tree-li-hidden { display:none; }
+  .tree-node.tree-row-hidden { display:none; }
+  .tree li.tree-branch-hidden { padding:0; }
+  .tree li.tree-branch-hidden::before { display:none; }
   .tree-toggle { width:18px; height:18px; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--text-muted); transition:transform .2s; flex-shrink:0; }
   .tree-toggle.open { transform:rotate(90deg); }
   .tree-toggle.leaf { visibility:hidden; }
@@ -920,12 +923,16 @@
       if (show) visibleCount++;
     });
 
-    // ── Filtrar árbol de funciones (de abajo hacia arriba) ──
+    // ── Filtrar árbol de funciones ──
     const allTreeNodes = Array.from(document.querySelectorAll('.tree .tree-node'));
 
     if (stat === 'all') {
       document.querySelectorAll('.tree li.tree-li-hidden')
         .forEach(li => li.classList.remove('tree-li-hidden'));
+      document.querySelectorAll('.tree li.tree-branch-hidden')
+        .forEach(li => li.classList.remove('tree-branch-hidden'));
+      document.querySelectorAll('.tree .tree-row-hidden')
+        .forEach(node => node.classList.remove('tree-row-hidden'));
     } else {
       const depthOf = (node) => {
         let d = 0, el = node.parentElement;
@@ -944,20 +951,23 @@
           if (!li) return;
 
           const nodeStat = node.dataset.status;
+          const matches = !!nodeStat && nodeStat === stat;
 
-          // Se conserva si su estado coincide con el filtro...
-          let keep = !!nodeStat && nodeStat === stat;
+          // ¿Quedó algún hijo visible dentro de esta rama?
+          const subUl = li.querySelector(':scope > ul');
+          const hasVisibleChild = subUl
+            ? Array.from(subUl.children)
+                .some(child => !child.classList.contains('tree-li-hidden'))
+            : false;
 
-          // ...o si algún hijo quedó visible (mantiene la jerarquía)
-          if (!keep) {
-            const subUl = li.querySelector(':scope > ul');
-            if (subUl) {
-              keep = Array.from(subUl.children)
-                .some(child => !child.classList.contains('tree-li-hidden'));
-            }
-          }
+          // La fila se muestra solo si su estado coincide con el filtro
+          node.classList.toggle('tree-row-hidden', !matches);
 
-          li.classList.toggle('tree-li-hidden', !keep);
+          // La rama desaparece por completo si no hay coincidencias dentro
+          li.classList.toggle('tree-li-hidden', !matches && !hasVisibleChild);
+
+          // Padre usado solo como contenedor: sin su línea de conexión
+          li.classList.toggle('tree-branch-hidden', !matches && hasVisibleChild);
         });
     }
 
