@@ -148,7 +148,7 @@
     <select id="filter-status">
       <option value="all">Todos</option>
       <option value="definido">Diseñado</option>
-      <option value="disenado">Por diseñar (warning)</option>
+      <option value="disenado">Por diseñar</option>
       <option value="por-disenar">Por definir</option>
     </select>
   </div>
@@ -901,6 +901,8 @@
     });
 
     let visibleCount = 0;
+
+    // Filter table rows
     document.querySelectorAll('tbody tr').forEach(row => {
       const rowProd = row.dataset.product;
       const rowStat = row.dataset.status;
@@ -916,6 +918,31 @@
 
       row.classList.toggle('hidden', !show);
       if (show) visibleCount++;
+    });
+
+    // Filter tree nodes
+    document.querySelectorAll('.tree-node[data-status]').forEach(node => {
+      const nodeStat = node.dataset.status;
+      let show = true;
+      if (stat !== 'all' && nodeStat !== stat) show = false;
+      node.classList.toggle('tree-hidden', !show);
+    });
+
+    // Collapse parent nodes that have no visible children
+    document.querySelectorAll('.tree ul').forEach(ul => {
+      const parentLi = ul.closest('li');
+      if (!parentLi) return;
+      const parentNode = parentLi.querySelector(':scope > div.tree-node');
+      if (!parentNode) return;
+      const hasVisibleChild = Array.from(ul.children).some(li => {
+        const childNode = li.querySelector(':scope > div.tree-node');
+        return childNode && !childNode.classList.contains('tree-hidden');
+      });
+      if (!hasVisibleChild) {
+        ul.style.display = 'none';
+      } else {
+        ul.style.display = '';
+      }
     });
 
     countDisplay.textContent = visibleCount;
