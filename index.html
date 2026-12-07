@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -200,21 +199,21 @@
             </div>
             <ul>
               <li>
-                <div class="tree-node green-border">
+                <div class="tree-node green-border" data-status="definido">
                   <span class="tree-toggle leaf">▶</span>
                   <span class="tree-label">Visa producto</span>
                   <span class="tree-status status-definido">Diseñado</span>
                 </div>
               </li>
               <li>
-                <div class="tree-node">
+                <div class="tree-node" data-status="definido">
                   <span class="tree-toggle leaf">▶</span>
                   <span class="tree-label">Pasar a cuotas</span>
                   <span class="tree-status status-definido">Diseñado</span>
                 </div>
               </li>
               <li>
-                <div class="tree-node">
+                <div class="tree-node" data-status="definido">
                   <span class="tree-toggle leaf">▶</span>
                   <span class="tree-label">EECC (Estados de cuenta)</span>
                   <span class="tree-status status-definido">Diseñado</span>
@@ -228,7 +227,7 @@
                 </div>
                 <ul>
                   <li>
-                    <div class="tree-node color-violet">
+                    <div class="tree-node color-violet" data-status="definido">
                       <span class="tree-toggle leaf">▶</span>
                       <span class="tree-label">Cancelar TC</span>
                       <span class="tree-status status-definido">Diseñado</span>
@@ -244,7 +243,7 @@
                 </div>
                 <ul>
                   <li>
-                    <div class="tree-node color-violet">
+                    <div class="tree-node color-violet" data-status="definido">
                       <span class="tree-toggle leaf">▶</span>
                       <span class="tree-label">Solicitar tarjeta adicional</span>
                       <span class="tree-status status-definido">Diseñado</span>
@@ -303,14 +302,14 @@
             </div>
             <ul>
               <li>
-                <div class="tree-node color-blue">
+                <div class="tree-node color-blue" data-status="definido">
                   <span class="tree-toggle leaf">▶</span>
                   <span class="tree-label">Consultar saldos y movimientos</span>
                   <span class="tree-status status-definido">Diseñado</span>
                 </div>
               </li>
               <li>
-                <div class="tree-node color-blue">
+                <div class="tree-node color-blue" data-status="definido">
                   <span class="tree-toggle open">▶</span>
                   <span class="tree-label">Detalle de tarjetas</span>
                   <span class="tree-toggle open">▶</span>
@@ -318,59 +317,59 @@
                 </div>
                 <ul>
                   <li>
-                    <div class="tree-node color-blue">
+                    <div class="tree-node color-blue" data-status="definido">
                       <span class="tree-toggle open">▶</span>
                       <span class="tree-label">↳ Virtual</span>
                       <span class="tree-toggle open">▶</span>
                       <span class="tree-status status-definido">Diseñado</span>
                     </div>
                     <ul>
-                      <li><div class="tree-node color-violet color-green-border"><span class="tree-toggle leaf">▶</span><span class="tree-label">Datos de TD</span><span class="tree-status status-definido">Diseñado</span></div></li>
-                      <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Bloqueo temporal</span><span class="tree-status status-definido">Diseñado</span></div></li>
-                      <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Eliminar tarjeta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-                      <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Permisos</span><span class="tree-status status-definido">Diseñado</span></div></li>
+                      <li><div class="tree-node color-violet color-green-border" data-status="definido"><span class="tree-toggle leaf">▶</span><span class="tree-label">Datos de TD</span><span class="tree-status status-definido">Diseñado</span></div></li>
+                      <li><div class="tree-node color-violet" data-status="definido"><span class="tree-toggle leaf">▶</span><span class="tree-label">Bloqueo temporal</span><span class="tree-status status-definido">Diseñado</span></div></li>
+                      <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Eliminar tarjeta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                      <li><div class="tree-node color-violet" data-status="definido"><span class="tree-toggle leaf">▶</span><span class="tree-label">Permisos</span><span class="tree-status status-definido">Diseñado</span></div></li>
                     </ul>
                   </li>
                   <li>
-                    <div class="tree-node color-blue">
+                    <div class="tree-node color-blue" data-status="definido">
                       <span class="tree-toggle open">▶</span>
                       <span class="tree-label">↳ Física</span>
                       <span class="tree-toggle open">▶</span>
                       <span class="tree-status status-definido">Diseñado</span>
                     </div>
                     <ul>
-                      <li><div class="tree-node color-violet color-green-border"><span class="tree-toggle leaf">▶</span><span class="tree-label">Datos de TD</span><span class="tree-status status-definido">Diseñado</span></div></li>
-                      <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Cambio de PIN</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-                      <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Bloqueo temporal</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-                      <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Bloqueo por robo</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-                      <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Permisos</span><span class="tree-status status-definido">Diseñado</span></div></li>
+                      <li><div class="tree-node color-violet color-green-border" data-status="definido"><span class="tree-toggle leaf">▶</span><span class="tree-label">Datos de TD</span><span class="tree-status status-definido">Diseñado</span></div></li>
+                      <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Cambio de PIN</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                      <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Bloqueo temporal</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                      <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Bloqueo por robo</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                      <li><div class="tree-node color-violet" data-status="definido"><span class="tree-toggle leaf">▶</span><span class="tree-label">Permisos</span><span class="tree-status status-definido">Diseñado</span></div></li>
                     </ul>
                   </li>
                 </ul>
               </li>
               <li>
-                <div class="tree-node color-violet">
+                <div class="tree-node color-violet" data-status="por-disenar">
                   <span class="tree-toggle leaf">▶</span>
                   <span class="tree-label">Enviar movimientos</span>
                   <span class="tree-status status-por-disenar">Por definir</span>
                 </div>
               </li>
               <li>
-                <div class="tree-node color-violet">
+                <div class="tree-node color-violet" data-status="por-disenar">
                   <span class="tree-toggle leaf">▶</span>
                   <span class="tree-label">Configuración* ️</span>
                   <span class="tree-status status-por-disenar">Por definir</span>
                 </div>
               </li>
               <li>
-                <div class="tree-node color-violet">
+                <div class="tree-node color-violet" data-status="por-disenar">
                   <span class="tree-toggle leaf">▶</span>
                   <span class="tree-label">Cerrar cuenta</span>
                   <span class="tree-status status-por-disenar">Por definir</span>
                 </div>
               </li>
               <li>
-                <div class="tree-node color-violet">
+                <div class="tree-node color-violet" data-status="definido">
                   <span class="tree-toggle leaf">▶</span>
                   <span class="tree-label">Transferencias</span>
                   <span class="tree-status status-definido">Diseñado</span>
@@ -432,10 +431,10 @@
               <span class="tree-label level-principal">Funcionalidades</span>
             </div>
             <ul>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Consultar saldos y movimientos</span><span class="tree-status status-disenado">Por diseñar</span></div></li>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Detalle de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Enviar movimientos / EECC*</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Retiro / Cierre de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-blue" data-status="disenado"><span class="tree-toggle leaf">▶</span><span class="tree-label">Consultar saldos y movimientos</span><span class="tree-status status-disenado">Por diseñar</span></div></li>
+              <li><div class="tree-node color-blue" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Detalle de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Enviar movimientos / EECC*</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Retiro / Cierre de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
             </ul>
           </li>
         </ul>
@@ -480,10 +479,10 @@
               <span class="tree-label level-principal">Funcionalidades</span>
             </div>
             <ul>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Consultar saldos y movimientos</span><span class="tree-status status-disenado">Por diseñar</span></div></li>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Detalle de cuenta</span><span class="tree-status status-disenado">Por diseñar</span></div></li>
-              <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Enviar movimientos / EECC*</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Retiro / Cierre de cuenta</span><span class="tree-status status-disenado">Por diseñar</span></div></li>
+              <li><div class="tree-node color-blue" data-status="disenado"><span class="tree-toggle leaf">▶</span><span class="tree-label">Consultar saldos y movimientos</span><span class="tree-status status-disenado">Por diseñar</span></div></li>
+              <li><div class="tree-node color-blue" data-status="disenado"><span class="tree-toggle leaf">▶</span><span class="tree-label">Detalle de cuenta</span><span class="tree-status status-disenado">Por diseñar</span></div></li>
+              <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Enviar movimientos / EECC*</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-violet" data-status="disenado"><span class="tree-toggle leaf">▶</span><span class="tree-label">Retiro / Cierre de cuenta</span><span class="tree-status status-disenado">Por diseñar</span></div></li>
             </ul>
           </li>
         </ul>
@@ -528,10 +527,10 @@
               <span class="tree-label level-principal">Funcionalidades</span>
             </div>
             <ul>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Consultar saldos y movimientos</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Detalle de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Enviar movimientos / EECC*</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Retiro / Cierre de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-blue" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Consultar saldos y movimientos</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-blue" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Detalle de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Enviar movimientos / EECC*</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Retiro / Cierre de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
             </ul>
           </li>
         </ul>
@@ -576,10 +575,10 @@
               <span class="tree-label level-principal">Funcionalidades</span>
             </div>
             <ul>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Consultar saldos y movimientos</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Detalle de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Enviar movimientos / EECC*</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Retiro / Cierre de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-blue" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Consultar saldos y movimientos</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-blue" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Detalle de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Enviar movimientos / EECC*</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Retiro / Cierre de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
             </ul>
           </li>
         </ul>
@@ -624,10 +623,10 @@
               <span class="tree-label level-principal">Funcionalidades</span>
             </div>
             <ul>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Consultar saldos y movimientos</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Detalle de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Enviar movimientos / EECC*</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Retiro / Cierre de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-blue" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Consultar saldos y movimientos</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-blue" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Detalle de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Enviar movimientos / EECC*</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Retiro / Cierre de cuenta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
             </ul>
           </li>
         </ul>
@@ -672,9 +671,9 @@
               <span class="tree-label level-principal">Funcionalidades</span>
             </div>
             <ul>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Consultar saldos y movimientos</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Ver cronograma</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Pagar cuota</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-blue" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Consultar saldos y movimientos</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-blue" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Ver cronograma</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Pagar cuota</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
             </ul>
           </li>
         </ul>
@@ -720,14 +719,14 @@
             </div>
             <ul>
               <li>
-                <div class="tree-node color-blue">
+                <div class="tree-node color-blue" data-status="por-disenar">
                   <span class="tree-toggle open">▶</span>
                   <span class="tree-label">Seguros dependientes <small style="color:var(--text-muted)">(embebidos)</small></span>
                   <span class="tree-status status-por-disenar">Por definir</span>
                 </div>
                 <ul>
-                  <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Protección financiera</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-                  <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Vida Maxicash</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                  <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Protección financiera</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                  <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Vida Maxicash</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
                 </ul>
               </li>
             </ul>
@@ -774,19 +773,19 @@
               <span class="tree-label level-principal">Funcionalidades</span>
             </div>
             <ul>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Promociones</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-blue" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Promociones</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
               <li>
-                <div class="tree-node color-blue">
+                <div class="tree-node color-blue" data-status="por-disenar">
                   <span class="tree-toggle open">▶</span>
                   <span class="tree-label">Productos para ti</span>
                   <span class="tree-status status-por-disenar">Por definir</span>
                 </div>
                 <ul>
-                  <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Diseñf/Maxicash</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-                  <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Crédito efectivo</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-                  <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Incremento de línea</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-                  <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Aplázalo</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-                  <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">DPF</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                  <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Diseñf/Maxicash</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                  <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Crédito efectivo</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                  <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Incremento de línea</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                  <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Aplázalo</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                  <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">DPF</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
                   <li>
                     <div class="tree-node color-violet">
                       <span class="tree-toggle open">▶</span>
@@ -794,8 +793,8 @@
                       <span class="tree-toggle open">▶</span>
                     </div>
                     <ul>
-                      <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Protección de tarjeta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-                      <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Vida plus</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                      <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Protección de tarjeta</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+                      <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Vida plus</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
                     </ul>
                   </li>
                 </ul>
@@ -851,8 +850,8 @@
               <span class="tree-label level-principal">Funcionalidades</span>
             </div>
             <ul>
-              <li><div class="tree-node color-blue"><span class="tree-toggle leaf">▶</span><span class="tree-label">Login</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
-              <li><div class="tree-node color-violet"><span class="tree-toggle leaf">▶</span><span class="tree-label">Cambiar clave</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-blue" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Login</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
+              <li><div class="tree-node color-violet" data-status="por-disenar"><span class="tree-toggle leaf">▶</span><span class="tree-label">Cambiar clave</span><span class="tree-status status-por-disenar">Por definir</span></div></li>
             </ul>
           </li>
         </ul>
