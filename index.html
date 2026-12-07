@@ -73,6 +73,7 @@
 
   .tree-node { display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:8px; cursor:pointer; transition:background .15s; user-select:none; font-size:14px; }
   .tree-node:hover { background:rgba(255,255,255,.04); }
+  .tree li.tree-li-hidden { display:none; }
   .tree-toggle { width:18px; height:18px; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--text-muted); transition:transform .2s; flex-shrink:0; }
   .tree-toggle.open { transform:rotate(90deg); }
   .tree-toggle.leaf { visibility:hidden; }
@@ -919,30 +920,46 @@
       if (show) visibleCount++;
     });
 
-    // Filter tree nodes
-    document.querySelectorAll('.tree-node[data-status]').forEach(node => {
-      const nodeStat = node.dataset.status;
-      let show = true;
-      if (stat !== 'all' && nodeStat !== stat) show = false;
-      node.classList.toggle('tree-hidden', !show);
-    });
+    // ── Filtrar árbol de funciones (de abajo hacia arriba) ──
+    const allTreeNodes = Array.from(document.querySelectorAll('.tree .tree-node'));
 
-    // Collapse parent nodes that have no visible children
-    document.querySelectorAll('.tree ul').forEach(ul => {
-      const parentLi = ul.closest('li');
-      if (!parentLi) return;
-      const parentNode = parentLi.querySelector(':scope > div.tree-node');
-      if (!parentNode) return;
-      const hasVisibleChild = Array.from(ul.children).some(li => {
-        const childNode = li.querySelector(':scope > div.tree-node');
-        return childNode && !childNode.classList.contains('tree-hidden');
-      });
-      if (!hasVisibleChild) {
-        ul.style.display = 'none';
-      } else {
-        ul.style.display = '';
-      }
-    });
+    if (stat === 'all') {
+      document.querySelectorAll('.tree li.tree-li-hidden')
+        .forEach(li => li.classList.remove('tree-li-hidden'));
+    } else {
+      const depthOf = (node) => {
+        let d = 0, el = node.parentElement;
+        while (el && !el.classList.contains('tree')) {
+          if (el.tagName === 'UL') d++;
+          el = el.parentElement;
+        }
+        return d;
+      };
+
+      // Procesar los nodos más profundos primero
+      allTreeNodes.slice()
+        .sort((a, b) => depthOf(b) - depthOf(a))
+        .forEach(node => {
+          const li = node.closest('li');
+          if (!li) return;
+
+          const nodeStat = node.dataset.status;
+
+          // Se conserva si su estado coincide con el filtro...
+          let keep = !!nodeStat && nodeStat === stat;
+
+          // ...o si algún hijo quedó visible (mantiene la jerarquía)
+          if (!keep) {
+            const subUl = li.querySelector(':scope > ul');
+            if (subUl) {
+              keep = Array.from(subUl.children)
+                .some(child => !child.classList.contains('tree-li-hidden'));
+            }
+          }
+
+          li.classList.toggle('tree-li-hidden', !keep);
+        });
+    }
 
     countDisplay.textContent = visibleCount;
   }
