@@ -963,6 +963,12 @@
         .forEach(li => li.classList.remove('tree-branch-hidden'));
       document.querySelectorAll('.tree .tree-row-hidden')
         .forEach(node => node.classList.remove('tree-row-hidden'));
+      // Restaurar árbol cerrado por defecto al limpiar el filtro
+      document.querySelectorAll('.tree li > ul').forEach(ul => {
+        ul.style.display = 'none';
+      });
+      document.querySelectorAll('.tree-toggle.open')
+        .forEach(t => t.classList.remove('open'));
     } else {
       const depthOf = (node) => {
         let d = 0, el = node.parentElement;
@@ -999,6 +1005,17 @@
           // Padre usado solo como contenedor: sin su línea de conexión
           li.classList.toggle('tree-branch-hidden', !matches && hasVisibleChild);
         });
+
+      // Auto-expandir ramas con coincidencias visibles para que el filtro sea útil
+      document.querySelectorAll('.tree li > ul').forEach(ul => {
+        const hasVisible = Array.from(ul.children)
+          .some(child => !child.classList.contains('tree-li-hidden'));
+        if (hasVisible) {
+          ul.style.display = 'block';
+          const toggle = ul.parentElement.querySelector(':scope > .tree-node > .tree-toggle');
+          if (toggle) toggle.classList.add('open');
+        }
+      });
     }
 
     countDisplay.textContent = visibleCount;
@@ -1019,6 +1036,11 @@
         toggle.classList.toggle('open', !isVisible);
       }
     });
+  });
+
+  // Colapsar todos los submenús al cargar (árbol cerrado por defecto)
+  document.querySelectorAll('.tree li > ul').forEach(ul => {
+    ul.style.display = 'none';
   });
 
   updateCount();
