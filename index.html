@@ -114,6 +114,28 @@
 .assignee-select { width:100%; min-width:80px; padding:4px 6px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; font-size:12px; cursor:pointer; outline:none; transition:border-color .15s; }
 .assignee-select:focus { border-color:var(--cyan); }
 
+.btn-assign {
+  padding: 6px 12px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+.btn-assign:hover { opacity: 0.85; }
+.btn-assign:active { transform: scale(0.97); }
+
+.toast {
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
 
   @media(max-width:768px) {
     .container { padding:16px; }
@@ -177,6 +199,10 @@
     </select>
   </div>
   <span class="filter-count">Mostrando <strong id="count-display">64</strong> registros</span>
+  <div style="display:flex; gap:8px; margin-left:auto;">
+    <button id="btn-export" style="padding:6px 12px; background:var(--accent); color:white; border:none; border-radius:6px; cursor:pointer; font-size:12px;">📤 Exportar</button>
+    <button id="btn-import" style="padding:6px 12px; background:var(--accent-light); color:white; border:none; border-radius:6px; cursor:pointer; font-size:12px;">📥 Importar</button>
+  </div>
 </div>
 
 <div class="container">
@@ -997,29 +1023,52 @@
 
   updateCount();
 
-  // Persistencia de asignaciones en localStorage
+  // Persistencia de asignaciones
   const STORAGE_KEY = 'hmbk-assignees';
+  const REPO_JSON_URL = 'https://raw.githubusercontent.com/gmontenegro-jpg/HBK-estatus-design/main/data/assignees.json';
 
-  // Cargar valores guardados
-  function loadAssignees() {
+  // Cargar valores (primero repo, luego localStorage)
+  async function loadAssignees() {
+    let data = {};
+
+    // Intentar cargar del repo
     try {
-      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      document.querySelectorAll('.assignee-select').forEach(select => {
-        const tr = select.closest('tr');
-        if (!tr) return;
-        const productId = tr.dataset.product;
-        const rowId = tr.querySelector('.td-id')?.textContent || '';
-        const key = `${productId}-${rowId}`;
-        if (data[key] !== undefined) {
-          select.value = data[key];
-        }
-      });
+      const response = await fetch(REPO_JSON_URL);
+      if (response.ok) {
+        const json = await response.json();
+        data = json.data || {};
+        console.log('✓ Asignaciones cargadas desde el repo');
+      }
     } catch (e) {
-      console.warn('Error loading assignees:', e);
+      console.log('⚠ No se pudo cargar desde el repo, usando localStorage');
     }
+
+    // Fallback: localStorage
+    if (Object.keys(data).length === 0) {
+      try {
+        const local = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        data = local;
+      } catch (e) {
+        console.warn('Error loading local data:', e);
+      }
+    }
+
+    // Aplicar valores a los selects
+    document.querySelectorAll('.assignee-select').forEach(select => {
+      const tr = select.closest('tr');
+      if (!tr) return;
+      const productId = tr.dataset.product;
+      const rowId = tr.querySelector('.td-id')?.textContent || '';
+      const key = `${productId}-${rowId}`;
+      if (data[key] !== undefined) {
+        select.value = data[key];
+      }
+    });
+
+    return data;
   }
 
-  // Guardar valor al cambiar
+  // Guardar valor al cambiar (solo localStorage localmente)
   function saveAssignee(select) {
     try {
       const tr = select.closest('tr');
@@ -1035,12 +1084,96 @@
     }
   }
 
-  // Inicializar: cargar valores y añadir listeners
+  // Exportar asignaciones a JSON (copia al clipboard)
+  function exportAssignees() {
+    const data = {};
+    document.querySelectorAll('.assignee-select').forEach(select => {
+      const tr = select.closest('tr');
+      if (!tr) return;
+      const productId = tr.dataset.product;
+      const rowId = tr.querySelector('.td-id')?.textContent || '';
+      const key = `${productId}-${rowId}`;
+      if (select.value) {
+        data[key] = select.value;
+      }
+    });
+
+    const json = JSON.stringify({
+      description: 'Asignaciones de entregables HMBK',
+      updated: new Date().toISOString(),
+      data: data
+    }, null, 2);
+
+    navigator.clipboard.writeText(json).then(() => {
+      showToast('✓ JSON copiado al portapapeles. Pégalo en data/assignees.json del repo');
+    }).catch(() => {
+      // Fallback: abrir en nueva ventana
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+    });
+  }
+
+  // Importar asignaciones desde JSON (pegado del clipboard)
+  async function importAssignees() {
+    try {
+      const json = await navigator.clipboard.readText();
+      const parsed = JSON.parse(json);
+      const data = parsed.data || parsed;
+
+      // Aplicar valores
+      document.querySelectorAll('.assignee-select').forEach(select => {
+        const tr = select.closest('tr');
+        if (!tr) return;
+        const productId = tr.dataset.product;
+        const rowId = tr.querySelector('.td-id')?.textContent || '';
+        const key = `${productId}-${rowId}`;
+        if (data[key] !== undefined) {
+          select.value = data[key];
+        }
+      });
+
+      // Guardar en localStorage
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+      showToast(`✓ ${Object.keys(data).length} asignaciones importadas. Pega el JSON en data/assignees.json del repo para compartirlo`);
+    } catch (e) {
+      showToast('✗ JSON inválido. Copia primero un JSON válido', 'error');
+    }
+  }
+
+  // Toast notification
+  function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.textContent = message;
+    toast.style.cssText = `
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: ${type === 'error' ? '#f85149' : '#3fb950'};
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      z-index: 10000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      animation: slideIn 0.3s ease;
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 5000);
+  }
+
+  // Inicializar
   loadAssignees();
 
   document.querySelectorAll('.assignee-select').forEach(select => {
     select.addEventListener('change', () => saveAssignee(select));
   });
+
+  // Botones Exportar/Importar
+  document.getElementById('btn-export').addEventListener('click', exportAssignees);
+  document.getElementById('btn-import').addEventListener('click', importAssignees);
 
 })();
 </script>
