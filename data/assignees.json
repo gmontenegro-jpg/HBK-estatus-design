@@ -1,5 +1,6 @@
 {
-  "description": "Asignaciones de entregables HMBK",
+  "description": "Asignaciones y estados de entregables HMBK",
   "updated": null,
-  "data": {}
+  "data": {},
+  "statuses": {}
 }

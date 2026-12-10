@@ -113,6 +113,11 @@
 
 .assignee-select { width:100%; min-width:80px; padding:4px 6px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; font-size:12px; cursor:pointer; outline:none; transition:border-color .15s; }
 .assignee-select:focus { border-color:var(--cyan); }
+.status-select { width:100%; min-width:95px; padding:4px 6px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; font-size:12px; cursor:pointer; outline:none; transition:border-color .15s; }
+.status-select:focus { border-color:var(--cyan); }
+.status-select.v-definido { color:var(--green); font-weight:600; }
+.status-select.v-disenado { color:var(--yellow); font-weight:600; }
+.status-select.v-por-disenar { color:var(--red); }
 
 .btn-assign {
   padding: 6px 12px;
@@ -298,13 +303,13 @@
           <tr><th>#</th><th>Función</th><th>Nivel</th><th>Estado</th><th>Asignado a</th><th>Fecha entrega</th></tr>
         </thead>
         <tbody>
-          <tr data-status="definido" data-level="principal" data-product="credito" data-has-date="true"><td class="td-id">1</td><td class="td-name">Vista producto</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date">16/10/2026</td></tr>
-          <tr data-status="definido" data-level="principal" data-product="credito" data-has-date="true"><td class="td-id">2</td><td class="td-name">Pasar a cuotas</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date">16/10/2026</td></tr>
-          <tr data-status="definido" data-level="principal" data-product="credito" data-has-date="false"><td class="td-id">3</td><td class="td-name">EECC (Estados de cuenta)</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="principal" data-product="credito" data-has-date="false"><td class="td-id">4</td><td class="td-name">Pagar mi TC</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="sub-flujo" data-product="credito" data-has-date="false"><td class="td-id">4.1</td><td class="td-name" style="padding-left:28px;">↳ Cancelar TC</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="principal" data-product="credito" data-has-date="false"><td class="td-id">5</td><td class="td-name">Configuración de TC</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="sub-flujo" data-product="credito" data-has-date="false"><td class="td-id">5.1</td><td class="td-name" style="padding-left:28px;">↳ Solicitar tarjeta adicional</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="principal" data-product="credito" data-has-date="true"><td class="td-id">1</td><td class="td-name">Vista producto</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date">16/10/2026</td></tr>
+          <tr data-status="definido" data-level="principal" data-product="credito" data-has-date="true"><td class="td-id">2</td><td class="td-name">Pasar a cuotas</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date">16/10/2026</td></tr>
+          <tr data-status="definido" data-level="principal" data-product="credito" data-has-date="false"><td class="td-id">3</td><td class="td-name">EECC (Estados de cuenta)</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="principal" data-product="credito" data-has-date="false"><td class="td-id">4</td><td class="td-name">Pagar mi TC</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="sub-flujo" data-product="credito" data-has-date="false"><td class="td-id">4.1</td><td class="td-name" style="padding-left:28px;">↳ Cancelar TC</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="principal" data-product="credito" data-has-date="false"><td class="td-id">5</td><td class="td-name">Configuración de TC</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="sub-flujo" data-product="credito" data-has-date="false"><td class="td-id">5.1</td><td class="td-name" style="padding-left:28px;">↳ Solicitar tarjeta adicional</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -420,22 +425,22 @@
       <table>
         <thead><tr><th>#</th><th>Función</th><th>Nivel</th><th>Estado</th><th>Asignado a</th><th>Fecha entrega</th></tr></thead>
         <tbody>
-          <tr data-status="definido" data-level="principal" data-product="debito" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="principal" data-product="debito" data-has-date="false"><td class="td-id">2</td><td class="td-name">Detalle de tarjetas</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="sub-funcion" data-product="debito" data-has-date="false"><td class="td-id">2.1</td><td class="td-name" style="padding-left:28px;">↳ Virtual</td><td class="td-level level-sub">Sub-función</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.1.1</td><td class="td-name" style="padding-left:44px;">↳ Datos de TD</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.1.2</td><td class="td-name" style="padding-left:44px;">↳ Bloqueo temporal</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.1.3</td><td class="td-name" style="padding-left:44px;">↳ Eliminar tarjeta</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.1.4</td><td class="td-name" style="padding-left:44px;">↳ Permisos</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="sub-funcion" data-product="debito" data-has-date="false"><td class="td-id">2.2</td><td class="td-name" style="padding-left:28px;">↳ Física</td><td class="td-level level-sub">Sub-función</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.2.1</td><td class="td-name" style="padding-left:44px;">↳ Datos de TD</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.2.2</td><td class="td-name" style="padding-left:44px;">↳ Cambio de PIN</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.2.3</td><td class="td-name" style="padding-left:44px;">↳ Bloqueo temporal</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.2.4</td><td class="td-name" style="padding-left:44px;">↳ Bloqueo por robo</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.2.5</td><td class="td-name" style="padding-left:44px;">↳ Permisos</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="debito" data-has-date="false"><td class="td-id">3</td><td class="td-name">Enviar movimientos</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="debito" data-has-date="false"><td class="td-id">4</td><td class="td-name">Cerrar cuenta</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="definido" data-level="principal" data-product="debito" data-has-date="false"><td class="td-id">5</td><td class="td-name">Transferencias</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-definido">Diseñado</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="principal" data-product="debito" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="principal" data-product="debito" data-has-date="false"><td class="td-id">2</td><td class="td-name">Detalle de tarjetas</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="sub-funcion" data-product="debito" data-has-date="false"><td class="td-id">2.1</td><td class="td-name" style="padding-left:28px;">↳ Virtual</td><td class="td-level level-sub">Sub-función</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.1.1</td><td class="td-name" style="padding-left:44px;">↳ Datos de TD</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.1.2</td><td class="td-name" style="padding-left:44px;">↳ Bloqueo temporal</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.1.3</td><td class="td-name" style="padding-left:44px;">↳ Eliminar tarjeta</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.1.4</td><td class="td-name" style="padding-left:44px;">↳ Permisos</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="sub-funcion" data-product="debito" data-has-date="false"><td class="td-id">2.2</td><td class="td-name" style="padding-left:28px;">↳ Física</td><td class="td-level level-sub">Sub-función</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.2.1</td><td class="td-name" style="padding-left:44px;">↳ Datos de TD</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.2.2</td><td class="td-name" style="padding-left:44px;">↳ Cambio de PIN</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.2.3</td><td class="td-name" style="padding-left:44px;">↳ Bloqueo temporal</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.2.4</td><td class="td-name" style="padding-left:44px;">↳ Bloqueo por robo</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="sub-flujo" data-product="debito" data-has-date="false"><td class="td-id">2.2.5</td><td class="td-name" style="padding-left:44px;">↳ Permisos</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="debito" data-has-date="false"><td class="td-id">3</td><td class="td-name">Enviar movimientos</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="debito" data-has-date="false"><td class="td-id">4</td><td class="td-name">Cerrar cuenta</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="definido" data-level="principal" data-product="debito" data-has-date="false"><td class="td-id">5</td><td class="td-name">Transferencias</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="definido"><option value="definido" selected>Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -480,10 +485,10 @@
       <table>
         <thead><tr><th>#</th><th>Función</th><th>Nivel</th><th>Estado</th><th>Asignado a</th><th>Fecha entrega</th></tr></thead>
         <tbody>
-          <tr data-status="disenado" data-level="principal" data-product="ahorra-soles" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-disenado">Por diseñar</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="disenado" data-level="principal" data-product="ahorra-soles" data-has-date="false"><td class="td-id">2</td><td class="td-name">Detalle de cuenta</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-disenado">Por diseñar</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="ahorra-soles" data-has-date="false"><td class="td-id">3</td><td class="td-name">Enviar movimientos / EECC*</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="ahorra-soles" data-has-date="false"><td class="td-id">4</td><td class="td-name">Retiro / Cierre de cuenta</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="disenado" data-level="principal" data-product="ahorra-soles" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="disenado"><option value="definido">Diseñado</option><option value="disenado" selected>Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="disenado" data-level="principal" data-product="ahorra-soles" data-has-date="false"><td class="td-id">2</td><td class="td-name">Detalle de cuenta</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="disenado"><option value="definido">Diseñado</option><option value="disenado" selected>Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="ahorra-soles" data-has-date="false"><td class="td-id">3</td><td class="td-name">Enviar movimientos / EECC*</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="ahorra-soles" data-has-date="false"><td class="td-id">4</td><td class="td-name">Retiro / Cierre de cuenta</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -528,10 +533,10 @@
       <table>
         <thead><tr><th>#</th><th>Función</th><th>Nivel</th><th>Estado</th><th>Asignado a</th><th>Fecha entrega</th></tr></thead>
         <tbody>
-          <tr data-status="disenado" data-level="principal" data-product="ahorra-dolares" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-disenado">Por diseñar</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="disenado" data-level="principal" data-product="ahorra-dolares" data-has-date="false"><td class="td-id">2</td><td class="td-name">Detalle de cuenta</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-disenado">Por diseñar</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="ahorra-dolares" data-has-date="false"><td class="td-id">3</td><td class="td-name">Enviar movimientos / EECC*</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="disenado" data-level="principal" data-product="ahorra-dolares" data-has-date="false"><td class="td-id">4</td><td class="td-name">Retiro / Cierre de cuenta</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-disenado">Por diseñar</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="disenado" data-level="principal" data-product="ahorra-dolares" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="disenado"><option value="definido">Diseñado</option><option value="disenado" selected>Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="disenado" data-level="principal" data-product="ahorra-dolares" data-has-date="false"><td class="td-id">2</td><td class="td-name">Detalle de cuenta</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="disenado"><option value="definido">Diseñado</option><option value="disenado" selected>Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="ahorra-dolares" data-has-date="false"><td class="td-id">3</td><td class="td-name">Enviar movimientos / EECC*</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="disenado" data-level="principal" data-product="ahorra-dolares" data-has-date="false"><td class="td-id">4</td><td class="td-name">Retiro / Cierre de cuenta</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="disenado"><option value="definido">Diseñado</option><option value="disenado" selected>Por diseñar</option><option value="por-disenar">Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -576,10 +581,10 @@
       <table>
         <thead><tr><th>#</th><th>Función</th><th>Nivel</th><th>Estado</th><th>Asignado a</th><th>Fecha entrega</th></tr></thead>
         <tbody>
-          <tr data-status="por-disenar" data-level="principal" data-product="deposito" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="deposito" data-has-date="false"><td class="td-id">2</td><td class="td-name">Detalle de cuenta</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="deposito" data-has-date="false"><td class="td-id">3</td><td class="td-name">Enviar movimientos / EECC*</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="deposito" data-has-date="false"><td class="td-id">4</td><td class="td-name">Retiro / Cierre de cuenta</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="deposito" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="deposito" data-has-date="false"><td class="td-id">2</td><td class="td-name">Detalle de cuenta</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="deposito" data-has-date="false"><td class="td-id">3</td><td class="td-name">Enviar movimientos / EECC*</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="deposito" data-has-date="false"><td class="td-id">4</td><td class="td-name">Retiro / Cierre de cuenta</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -624,10 +629,10 @@
       <table>
         <thead><tr><th>#</th><th>Función</th><th>Nivel</th><th>Estado</th><th>Asignado a</th><th>Fecha entrega</th></tr></thead>
         <tbody>
-          <tr data-status="por-disenar" data-level="principal" data-product="dpf" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="dpf" data-has-date="false"><td class="td-id">2</td><td class="td-name">Detalle de cuenta</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="dpf" data-has-date="false"><td class="td-id">3</td><td class="td-name">Enviar movimientos / EECC*</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="dpf" data-has-date="false"><td class="td-id">4</td><td class="td-name">Retiro / Cierre de cuenta</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="dpf" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="dpf" data-has-date="false"><td class="td-id">2</td><td class="td-name">Detalle de cuenta</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="dpf" data-has-date="false"><td class="td-id">3</td><td class="td-name">Enviar movimientos / EECC*</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="dpf" data-has-date="false"><td class="td-id">4</td><td class="td-name">Retiro / Cierre de cuenta</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -672,10 +677,10 @@
       <table>
         <thead><tr><th>#</th><th>Función</th><th>Nivel</th><th>Estado</th><th>Asignado a</th><th>Fecha entrega</th></tr></thead>
         <tbody>
-          <tr data-status="por-disenar" data-level="principal" data-product="cts" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="cts" data-has-date="false"><td class="td-id">2</td><td class="td-name">Detalle de cuenta</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="cts" data-has-date="false"><td class="td-id">3</td><td class="td-name">Enviar movimientos / EECC*</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="cts" data-has-date="false"><td class="td-id">4</td><td class="td-name">Retiro / Cierre de cuenta</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="cts" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="cts" data-has-date="false"><td class="td-id">2</td><td class="td-name">Detalle de cuenta</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="cts" data-has-date="false"><td class="td-id">3</td><td class="td-name">Enviar movimientos / EECC*</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="cts" data-has-date="false"><td class="td-id">4</td><td class="td-name">Retiro / Cierre de cuenta</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -719,9 +724,9 @@
       <table>
         <thead><tr><th>#</th><th>Función</th><th>Nivel</th><th>Estado</th><th>Asignado a</th><th>Fecha entrega</th></tr></thead>
         <tbody>
-          <tr data-status="por-disenar" data-level="principal" data-product="pld" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="pld" data-has-date="false"><td class="td-id">2</td><td class="td-name">Ver cronograma</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="pld" data-has-date="false"><td class="td-id">3</td><td class="td-name">Pagar cuota</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="pld" data-has-date="false"><td class="td-id">1</td><td class="td-name">Consultar saldos y movimientos</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="pld" data-has-date="false"><td class="td-id">2</td><td class="td-name">Ver cronograma</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="pld" data-has-date="false"><td class="td-id">3</td><td class="td-name">Pagar cuota</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -774,9 +779,9 @@
       <table>
         <thead><tr><th>#</th><th>Función</th><th>Nivel</th><th>Estado</th><th>Asignado a</th><th>Fecha entrega</th></tr></thead>
         <tbody>
-          <tr data-status="por-disenar" data-level="sub-funcion" data-product="seguros" data-has-date="false"><td class="td-id">1</td><td class="td-name">Seguros dependientes (embebidos)</td><td class="td-level level-sub">Sub-función</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="seguros" data-has-date="false"><td class="td-id">1.1</td><td class="td-name" style="padding-left:28px;">↳ Protección financiera</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="seguros" data-has-date="false"><td class="td-id">1.2</td><td class="td-name" style="padding-left:28px;">↳ Vida Maxicash</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-funcion" data-product="seguros" data-has-date="false"><td class="td-id">1</td><td class="td-name">Seguros dependientes (embebidos)</td><td class="td-level level-sub">Sub-función</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="seguros" data-has-date="false"><td class="td-id">1.1</td><td class="td-name" style="padding-left:28px;">↳ Protección financiera</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="seguros" data-has-date="false"><td class="td-id">1.2</td><td class="td-name" style="padding-left:28px;">↳ Vida Maxicash</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -844,16 +849,16 @@
       <table>
         <thead><tr><th>#</th><th>Función</th><th>Nivel</th><th>Estado</th><th>Asignado a</th><th>Fecha entrega</th></tr></thead>
         <tbody>
-          <tr data-status="por-disenar" data-level="principal" data-product="beneficios" data-has-date="false"><td class="td-id">1</td><td class="td-name">Promociones</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="principal" data-product="beneficios" data-has-date="false"><td class="td-id">2</td><td class="td-name">Productos para ti</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.1</td><td class="td-name" style="padding-left:28px;">↳ Diseñf/Maxicash</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.2</td><td class="td-name" style="padding-left:28px;">↳ Crédito efectivo</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.3</td><td class="td-name" style="padding-left:28px;">↳ Incremento de línea</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.4</td><td class="td-name" style="padding-left:28px;">↳ Aplázalo</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.5</td><td class="td-name" style="padding-left:28px;">↳ DPF</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.6</td><td class="td-name" style="padding-left:28px;">↳ Seguros independientes</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.6.1</td><td class="td-name" style="padding-left:44px;">↳ Protección de tarjeta</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.6.2</td><td class="td-name" style="padding-left:44px;">↳ Vida plus</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="beneficios" data-has-date="false"><td class="td-id">1</td><td class="td-name">Promociones</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="beneficios" data-has-date="false"><td class="td-id">2</td><td class="td-name">Productos para ti</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.1</td><td class="td-name" style="padding-left:28px;">↳ Diseñf/Maxicash</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.2</td><td class="td-name" style="padding-left:28px;">↳ Crédito efectivo</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.3</td><td class="td-name" style="padding-left:28px;">↳ Incremento de línea</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.4</td><td class="td-name" style="padding-left:28px;">↳ Aplázalo</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.5</td><td class="td-name" style="padding-left:28px;">↳ DPF</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.6</td><td class="td-name" style="padding-left:28px;">↳ Seguros independientes</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.6.1</td><td class="td-name" style="padding-left:44px;">↳ Protección de tarjeta</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="beneficios" data-has-date="false"><td class="td-id">2.6.2</td><td class="td-name" style="padding-left:44px;">↳ Vida plus</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -897,8 +902,8 @@
       <table>
         <thead><tr><th>#</th><th>Función</th><th>Nivel</th><th>Estado</th><th>Asignado a</th><th>Fecha entrega</th></tr></thead>
         <tbody>
-          <tr data-status="por-disenar" data-level="principal" data-product="login" data-has-date="false"><td class="td-id">1</td><td class="td-name">Login</td><td class="td-level level-principal">Principal</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
-          <tr data-status="por-disenar" data-level="sub-flujo" data-product="login" data-has-date="false"><td class="td-id">1.1</td><td class="td-name" style="padding-left:28px;">↳ Cambiar clave</td><td class="td-level level-sub">Sub-flujo</td><td><span class="tree-status status-por-disenar">Por definir</span></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="principal" data-product="login" data-has-date="false"><td class="td-id">1</td><td class="td-name">Login</td><td class="td-level level-principal">Principal</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
+          <tr data-status="por-disenar" data-level="sub-flujo" data-product="login" data-has-date="false"><td class="td-id">1.1</td><td class="td-name" style="padding-left:28px;">↳ Cambiar clave</td><td class="td-level level-sub">Sub-flujo</td><td><select class="status-select" data-value="por-disenar"><option value="definido">Diseñado</option><option value="disenado">Por diseñar</option><option value="por-disenar" selected>Por definir</option></select></td><td><select class="assignee-select"><option value="">—</option><option>Aylen</option><option>Gianca</option><option>Fredy</option><option>Jordan</option></select></td><td class="table-date date-placeholder">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -1045,85 +1050,157 @@
 
   updateCount();
 
-  // Persistencia de asignaciones
+  // Persistencia de asignaciones y estados
   const STORAGE_KEY = 'hmbk-assignees';
+  const STORAGE_KEY_STATUS = 'hmbk-statuses';
   const REPO_JSON_URL = 'https://raw.githubusercontent.com/gmontenegro-jpg/HBK-estatus-design/main/data/assignees.json';
+
+  const STATUS_LABELS = { 'definido': 'Diseñado', 'disenado': 'Por diseñar', 'por-disenar': 'Por definir' };
+
+  // Clave única por fila: producto + id de fila
+  function keyFor(tr) {
+    const productId = tr.dataset.product;
+    const rowId = tr.querySelector('.td-id')?.textContent || '';
+    return `${productId}-${rowId}`;
+  }
+
+  // Aplicar un estado a un select + sincronizar árbol
+  function setStatus(select, value) {
+    if (!STATUS_LABELS[value]) return;
+    select.value = value;
+    select.classList.remove('v-definido', 'v-disenado', 'v-por-disenar');
+    select.classList.add('v-' + value);
+    const tr = select.closest('tr');
+    if (tr) {
+      tr.dataset.status = value;
+      syncTreeStatus(tr, value);
+    }
+  }
+
+  // Reflejar el estado de la tabla en los badges del árbol (misma tarjeta)
+  function syncTreeStatus(tr, value) {
+    const card = tr.closest('.product-card');
+    if (!card) return;
+    const rawLabel = tr.querySelector('.td-name')?.textContent?.trim() || '';
+    const clean = rawLabel.replace(/^↳\s*/, '').trim();
+    if (!clean) return;
+    card.querySelectorAll('.tree-node').forEach(node => {
+      const nodeLabel = node.querySelector('.tree-label')?.textContent?.trim();
+      if (nodeLabel !== clean) return;
+      node.dataset.status = value;
+      const badge = node.querySelector('.tree-status');
+      if (badge) {
+        badge.classList.remove('status-definido', 'status-disenado', 'status-por-disenar');
+        badge.classList.add('status-' + value);
+        badge.textContent = STATUS_LABELS[value];
+      }
+    });
+  }
 
   // Cargar valores (primero repo, luego localStorage)
   async function loadAssignees() {
-    let data = {};
+    let assignees = {};
+    let statuses = {};
 
     // Intentar cargar del repo
     try {
       const response = await fetch(REPO_JSON_URL);
       if (response.ok) {
         const json = await response.json();
-        data = json.data || {};
-        console.log('✓ Asignaciones cargadas desde el repo');
+        assignees = json.data || {};
+        statuses = json.statuses || {};
+        console.log('✓ Datos cargados desde el repo');
       }
     } catch (e) {
       console.log('⚠ No se pudo cargar desde el repo, usando localStorage');
     }
 
     // Fallback: localStorage
-    if (Object.keys(data).length === 0) {
+    if (Object.keys(assignees).length === 0) {
       try {
-        const local = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        data = local;
+        assignees = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       } catch (e) {
-        console.warn('Error loading local data:', e);
+        console.warn('Error loading local assignees:', e);
+      }
+    }
+    if (Object.keys(statuses).length === 0) {
+      try {
+        statuses = JSON.parse(localStorage.getItem(STORAGE_KEY_STATUS) || '{}');
+      } catch (e) {
+        console.warn('Error loading local statuses:', e);
       }
     }
 
-    // Aplicar valores a los selects
+    // Aplicar asignaciones
     document.querySelectorAll('.assignee-select').forEach(select => {
       const tr = select.closest('tr');
       if (!tr) return;
-      const productId = tr.dataset.product;
-      const rowId = tr.querySelector('.td-id')?.textContent || '';
-      const key = `${productId}-${rowId}`;
-      if (data[key] !== undefined) {
-        select.value = data[key];
+      const key = keyFor(tr);
+      if (assignees[key] !== undefined) {
+        select.value = assignees[key];
       }
     });
 
-    return data;
+    // Aplicar estados
+    document.querySelectorAll('.status-select').forEach(select => {
+      const tr = select.closest('tr');
+      if (!tr) return;
+      const key = keyFor(tr);
+      if (statuses[key] !== undefined && statuses[key]) {
+        setStatus(select, statuses[key]);
+      } else {
+        // Color inicial según el valor estático del HTML
+        select.classList.add('v-' + select.value);
+      }
+    });
   }
 
-  // Guardar valor al cambiar (solo localStorage localmente)
+  // Guardar asignación al cambiar (solo localStorage localmente)
   function saveAssignee(select) {
     try {
       const tr = select.closest('tr');
       if (!tr) return;
-      const productId = tr.dataset.product;
-      const rowId = tr.querySelector('.td-id')?.textContent || '';
-      const key = `${productId}-${rowId}`;
       const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      data[key] = select.value;
+      data[keyFor(tr)] = select.value;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch (e) {
       console.warn('Error saving assignee:', e);
     }
   }
 
-  // Exportar asignaciones a JSON (copia al clipboard)
+  // Guardar estado al cambiar (solo localStorage localmente)
+  function saveStatus(select) {
+    try {
+      const tr = select.closest('tr');
+      if (!tr) return;
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY_STATUS) || '{}');
+      data[keyFor(tr)] = select.value;
+      localStorage.setItem(STORAGE_KEY_STATUS, JSON.stringify(data));
+    } catch (e) {
+      console.warn('Error saving status:', e);
+    }
+  }
+
+  // Exportar asignaciones y estados a JSON (copia al clipboard)
   function exportAssignees() {
     const data = {};
+    const statuses = {};
     document.querySelectorAll('.assignee-select').forEach(select => {
       const tr = select.closest('tr');
       if (!tr) return;
-      const productId = tr.dataset.product;
-      const rowId = tr.querySelector('.td-id')?.textContent || '';
-      const key = `${productId}-${rowId}`;
-      if (select.value) {
-        data[key] = select.value;
-      }
+      if (select.value) data[keyFor(tr)] = select.value;
+    });
+    document.querySelectorAll('.status-select').forEach(select => {
+      const tr = select.closest('tr');
+      if (!tr) return;
+      if (select.value) statuses[keyFor(tr)] = select.value;
     });
 
     const json = JSON.stringify({
-      description: 'Asignaciones de entregables HMBK',
+      description: 'Asignaciones y estados de entregables HMBK',
       updated: new Date().toISOString(),
-      data: data
+      data: data,
+      statuses: statuses
     }, null, 2);
 
     navigator.clipboard.writeText(json).then(() => {
@@ -1136,29 +1213,35 @@
     });
   }
 
-  // Importar asignaciones desde JSON (pegado del clipboard)
+  // Importar asignaciones y estados desde JSON (pegado del clipboard)
   async function importAssignees() {
     try {
       const json = await navigator.clipboard.readText();
       const parsed = JSON.parse(json);
-      const data = parsed.data || parsed;
+      const assignees = parsed.data || {};
+      const statuses = parsed.statuses || parsed.data || {};
 
-      // Aplicar valores
+      // Aplicar asignaciones
       document.querySelectorAll('.assignee-select').forEach(select => {
         const tr = select.closest('tr');
         if (!tr) return;
-        const productId = tr.dataset.product;
-        const rowId = tr.querySelector('.td-id')?.textContent || '';
-        const key = `${productId}-${rowId}`;
-        if (data[key] !== undefined) {
-          select.value = data[key];
-        }
+        const key = keyFor(tr);
+        if (assignees[key] !== undefined) select.value = assignees[key];
+      });
+
+      // Aplicar estados
+      document.querySelectorAll('.status-select').forEach(select => {
+        const tr = select.closest('tr');
+        if (!tr) return;
+        const key = keyFor(tr);
+        if (statuses[key] !== undefined && statuses[key]) setStatus(select, statuses[key]);
       });
 
       // Guardar en localStorage
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(assignees));
+      localStorage.setItem(STORAGE_KEY_STATUS, JSON.stringify(statuses));
 
-      showToast(`✓ ${Object.keys(data).length} asignaciones importadas. Pega el JSON en data/assignees.json del repo para compartirlo`);
+      showToast(`✓ ${Object.keys(assignees).length} asignaciones y ${Object.keys(statuses).length} estados importados. Pega el JSON en data/assignees.json del repo para compartirlo`);
     } catch (e) {
       showToast('✗ JSON inválido. Copia primero un JSON válido', 'error');
     }
@@ -1191,6 +1274,13 @@
 
   document.querySelectorAll('.assignee-select').forEach(select => {
     select.addEventListener('change', () => saveAssignee(select));
+  });
+
+  document.querySelectorAll('.status-select').forEach(select => {
+    select.addEventListener('change', () => {
+      setStatus(select, select.value);
+      saveStatus(select);
+    });
   });
 
   // Botones Exportar/Importar
